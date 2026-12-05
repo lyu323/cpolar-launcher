@@ -279,4 +279,30 @@ public final class Perm {
         return "已就绪 " + ok + " 项 · 可自动申请 " + warn
                 + " 项 · 需手动 " + manual + " 项";
     }
+
+    /** v1.4.0：给适配度评分用的只读判断，不弹任何框。 */
+    public static boolean isBatteryOk(Context c) {
+        if (Build.VERSION.SDK_INT < 23) return true;
+        try {
+            PowerManager pm = (PowerManager) c.getSystemService(Context.POWER_SERVICE);
+            return pm.isIgnoringBatteryOptimizations(c.getPackageName());
+        } catch (Exception e) { return false; }
+    }
+
+    public static boolean isNotifyOk(Context c) {
+        if (Build.VERSION.SDK_INT < 33) return true;
+        try {
+            return c.checkSelfPermission("android.permission.POST_NOTIFICATIONS")
+                    == PackageManager.PERMISSION_GRANTED;
+        } catch (Exception e) { return false; }
+    }
+
+    /** null 安全：预检里没有 Activity 时用只读判断给一句总结。 */
+    public static String summarySafe(Context c) {
+        int need = 0;
+        if (!isBatteryOk(c)) need++;
+        if (!isNotifyOk(c)) need++;
+        return need == 0 ? "✓ 已就绪（电池白名单 / 通知）"
+                : need + " 项待处理（设置页可一键引导）";
+    }
 }

@@ -47,7 +47,7 @@ import java.util.zip.ZipInputStream;
  *   · 多隧道 + 显示所有隧道（这里对应 cpolar.yml 的 tunnels 多段 + start-all）
  *   · 本机配置 / 日志 / 地址全部只存本机，不上传
  *
- * 与 ChmlFrp 版的区别：没有 OAuth / 签到 / 面板隧道列表，
+ * v1.4.0 起已对齐 ChmlFrp 的账号档案 / 每日提醒 / 隧道列表 / 预检 / 守护；仍不伪造 Cpolar 官方没有的 OAuth 与签到端点，
  * 认证改为官方 authtoken，隧道由本机 YAML 定义，公网地址由
  * stdout 的 Forwarding 行与本地 4040 检查接口获取。
  */
@@ -446,6 +446,8 @@ public class MainActivity extends Activity {
                         toast("已请求启动");
                     }
                 }), Ui.gap(this, 6));
+        // v1.4.0：与 ChmlFrp 对齐的控制台快捷入口（预检 / 自检 / 所有隧道）
+        box.addView(Extras.consoleButtons(this), Ui.gap(this, 8));
     }
 
     // =============================================================== 页 1 配置
@@ -677,6 +679,10 @@ public class MainActivity extends Activity {
             @Override public void onClick(View v) { aboutDialog(); }
         }), Ui.gap(this, 6));
         box.addView(about, Ui.gap(this, 10));
+
+        // v1.4.0：把 ChmlFrp v3.3.0 独有的能力全部对齐过来，自包含一个类，
+        // 不改上面任何既有布局逻辑。
+        box.addView(Extras.build(this), Ui.gap(this, 10));
     }
 
     private CheckBox check(String text, final String key, boolean def) {

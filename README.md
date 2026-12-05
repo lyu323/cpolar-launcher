@@ -5,17 +5,24 @@
 
 > 非官方项目，与 cpolar 官方无隶属关系。采用 [MIT](LICENSE) 许可。仓库只收录本 App 自己写的 Java 代码与资源。
 
-**包名 `net.lyu323.cpolar` 保持不变**：v1.3.0 可**直接覆盖安装 v1.2.0**，authtoken、隧道配置与主题全部保留。
+**包名 `net.lyu323.cpolar` 保持不变**：v1.4.0 可**直接覆盖安装 v1.3.0**，authtoken、隧道配置、主题与本机账号档案全部保留。
 
 ## 下载
 
-[Releases](https://github.com/lyu323/cpolar-launcher/releases) · 当前版本 **v1.3.0**
+[Releases](https://github.com/lyu323/cpolar-launcher/releases) · 当前版本 **v1.4.0**
 
 | 文件 | 说明 |
 | --- | --- |
-| `CpolarLauncher-v1.3.0.apk` | 安装版（已内置 cpolar 官方 ARM 客户端） |
-| `CpolarLauncher-v1.3.0-source.zip` | 与本仓库一致的源码快照 |
-| `CpolarLauncher-v1.3.0-notes.md` | 使用说明与已知限制 |
+| `CpolarLauncher-v1.4.0.apk` | 安装版（已内置 cpolar 官方 ARM 客户端） |
+| `CpolarLauncher-v1.4.0-source.zip` | 与本仓库一致的源码快照 |
+| `CpolarLauncher-v1.4.0-notes.md` | 使用说明与已知限制 |
+
+
+## v1.4.0 · 与 ChmlFrp 对齐
+
+这一版把 ChmlFrp v3.3.0 独有、Cpolar 之前没有的能力全部搬了过来（按 Cpolar 事实改写）：守护自动重连（代次 + 去抖 + 可配上限 + 不可重连错误判定）、启动预检、一键自检、登录一次免再登录与多账号档案、所有隧道 / 多选启动 / JSON 诊断卡、四层架构说明与适配度、节点连通测试与延迟评级、每日提醒与本地打卡、配置模板 / 自检 / 导出、通知栏 15 字段多选 / 三档密度 / 5 组动作、面板状态刷新、脱敏运行诊断。
+
+**如实边界**：Cpolar 官方没有公开 OAuth / refresh_token / 签到 / 积分接口，所以不伪造这些端点；「每日提醒」只是本机提醒与访问打点，不代表官方签到状态。内置内核仍是 2022 年 32 位 ARM 官方客户端，可在设置页导入自定义内核替换。Cpolar 只有一个内核 ABI，因此保持**单 APK**（ChmlFrp 双包是因为它有 3 个 ABI 的 frpc）。
 
 ## 检查更新 · 本地下载 · 更新日志（v1.3.0）
 
