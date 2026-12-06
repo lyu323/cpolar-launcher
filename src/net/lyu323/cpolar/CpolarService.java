@@ -251,6 +251,7 @@ public class CpolarService extends Service {
                 starting = false;
                 Traffic.finish(this);
                 running = false;
+                try { sendBroadcast(new Intent("net.lyu323.unified.STATE").putExtra("engine", "cpo").putExtra("running", false).setPackage("net.lyu323.unified")); } catch (Throwable ignored) {}
                 proc = null;
                 startAt = 0;
                 refreshNotify();
@@ -328,6 +329,11 @@ public class CpolarService extends Service {
             mine[0] = pb.start();
             proc = mine[0];
             running = true;
+            try { sendBroadcast(new Intent("net.lyu323.unified.STATE")
+                    .putExtra("engine", "cpo")
+                    .putExtra("running", true)
+                    .putExtra("from", "cpolar-launcher")
+                    .setPackage("net.lyu323.unified")); } catch (Throwable ignored) {}
             startAt = System.currentTimeMillis();
             sp().edit().putBoolean("running", true).putLong("startAt", startAt)
                     .putString("exit", "").commit();
@@ -381,6 +387,7 @@ public class CpolarService extends Service {
                 }
                 if (my == epoch && proc == p) {
                     running = false;
+                    try { sendBroadcast(new Intent("net.lyu323.unified.STATE").putExtra("engine", "cpo").putExtra("running", false).setPackage("net.lyu323.unified")); } catch (Throwable ignored) {}
                     proc = null;
                     sp().edit().putBoolean("running", false)
                             .putString("exit", String.valueOf(code)).commit();
