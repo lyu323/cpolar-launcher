@@ -20,7 +20,7 @@
 
 ## v1.4.2 · 与 ChmlFrp 对齐
 
-这一版把 ChmlFrp v3.3.0 独有、Cpolar 之前没有的能力全部搬了过来（按 Cpolar 事实改写）：守护自动重连（代次 + 去抖 + 可配上限 + 不可重连错误判定）、启动预检、一键自检、登录一次免再登录与多账号档案、所有隧道 / 多选启动 / JSON 诊断卡、四层架构说明与适配度、节点连通测试与延迟评级、每日提醒与本地打卡、配置模板 / 自检 / 导出、通知栏 15 字段多选 / 三档密度 / 5 组动作、面板状态刷新、脱敏运行诊断。
+这一版把 ChmlFrp v3.5.0 独有、Cpolar 之前没有的能力全部搬了过来（按 Cpolar 事实改写）：守护自动重连（代次 + 去抖 + 可配上限 + 不可重连错误判定）、启动预检、一键自检、登录一次免再登录与多账号档案、所有隧道 / 多选启动 / JSON 诊断卡、四层架构说明与适配度、节点连通测试与延迟评级、每日提醒与本地打卡、配置模板 / 自检 / 导出、通知栏 15 字段多选 / 三档密度 / 5 组动作、面板状态刷新、脱敏运行诊断。
 
 **如实边界**：Cpolar 官方没有公开 OAuth / refresh_token / 签到 / 积分接口，所以不伪造这些端点；「每日提醒」只是本机提醒与访问打点，不代表官方签到状态。内置内核仍是 2022 年 32 位 ARM 官方客户端，可在设置页导入自定义内核替换。Cpolar 只有一个内核 ABI，因此保持**单 APK**（ChmlFrp 双包是因为它有 3 个 ABI 的 frpc）。
 
@@ -121,15 +121,15 @@ bash build.sh
 
 | 分组 | APK | 大小 | 直链 |
 | --- | --- | --- | --- |
-| 统一 2 版 | `UnifiedLauncher-v4.1.0.apk` 主包 | 12 MB | https://github.com/lyu323/unified-launcher/releases/download/v4.1.0/UnifiedLauncher-v4.1.0.apk |
-| 统一 2 版 | `UnifiedLauncher-v4.1.0-allabi.apk` | 30 MB | https://github.com/lyu323/unified-launcher/releases/download/v4.1.0/UnifiedLauncher-v4.1.0-allabi.apk |
-| chm 2 版 | `ChmlFrpLauncher-v3.4.0-arm64.apk` | 13 MB | https://github.com/lyu323/chmlfrp-launcher/releases/download/v3.4.0/ChmlFrpLauncher-v3.4.0-arm64.apk |
-| chm 2 版 | `ChmlFrpLauncher-v3.4.0-allarch.apk` | 41 MB | https://github.com/lyu323/chmlfrp-launcher/releases/download/v3.4.0/ChmlFrpLauncher-v3.4.0-allarch.apk |
-| cpo 1 版 | `CpolarLauncher-v1.5.0.apk` | 34 MB | https://github.com/lyu323/cpolar-launcher/releases/download/v1.5.0/CpolarLauncher-v1.5.0.apk |
+| 统一 2 版 | `UnifiedLauncher-v4.2.0.apk` 主包 | 12 MB | https://github.com/lyu323/unified-launcher/releases/download/v4.2.0/UnifiedLauncher-v4.2.0.apk |
+| 统一 2 版 | `UnifiedLauncher-v4.2.0-allabi.apk` | 30 MB | https://github.com/lyu323/unified-launcher/releases/download/v4.2.0/UnifiedLauncher-v4.2.0-allabi.apk |
+| chm 2 版 | `ChmlFrpLauncher-v3.5.0-arm64.apk` | 13 MB | https://github.com/lyu323/chmlfrp-launcher/releases/download/v3.5.0/ChmlFrpLauncher-v3.5.0-arm64.apk |
+| chm 2 版 | `ChmlFrpLauncher-v3.5.0-allarch.apk` | 41 MB | https://github.com/lyu323/chmlfrp-launcher/releases/download/v3.5.0/ChmlFrpLauncher-v3.5.0-allarch.apk |
+| cpo 1 版 | `CpolarLauncher-v1.6.0.apk` | 34 MB | https://github.com/lyu323/cpolar-launcher/releases/download/v1.6.0/CpolarLauncher-v1.6.0.apk |
 
-- 🏠 [统一隧道启动器 · v4.1.0（2 个 APK）](https://github.com/lyu323/unified-launcher)
-- 📦 [ChmlFrp 启动器 · v3.4.0（2 个 APK）](https://github.com/lyu323/chmlfrp-launcher)
-- 🌐 [Cpolar 启动器 · v1.5.0（1 个仓库）](https://github.com/lyu323/cpolar-launcher)
+- 🏠 [统一隧道启动器 · v4.2.0（2 个 APK）](https://github.com/lyu323/unified-launcher)
+- 📦 [ChmlFrp 启动器 · v3.5.0（2 个 APK）](https://github.com/lyu323/chmlfrp-launcher)
+- 🌐 [Cpolar 启动器 · v1.6.0（1 个仓库）](https://github.com/lyu323/cpolar-launcher)
 - 🗄 [归档 Release（历史 APK + 全部源码）](https://github.com/lyu323/unified-launcher/releases/tag/archive)
 
 三个仓库同一轮同步发版，App 内也有「📦 全版本下载中心 / 相关版本」页可直接打开直链。
