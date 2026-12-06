@@ -36,8 +36,8 @@ public final class AppInfo {
     private AppInfo() {}
 
     /** 版本号：改版本时只改这里，再同步 Manifest 与 build.sh。 */
-    public static final String VERSION = "1.4.2";
-    public static final int VERSION_CODE = 7;
+    public static final String VERSION = "1.4.3";
+    public static final int VERSION_CODE = 8;
     public static final String NAME = "Cpolar 启动器";
     public static final String KERNEL = "libcpolar.so";
     public static final String REPO = "https://github.com/lyu323/cpolar-launcher";
