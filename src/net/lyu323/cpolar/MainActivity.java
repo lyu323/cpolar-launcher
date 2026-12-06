@@ -209,7 +209,7 @@ public class MainActivity extends Activity {
         texts.addView(titleRow);
 
         TextView s = new TextView(this);
-        s.setText("本地启动 cpolar 官方客户端 · 免 Root · v1.3.0");
+        s.setText("本地启动 cpolar 官方客户端 · 免 Root · v" + AppInfo.VERSION);
         s.setTextSize(11);
         s.setTextColor(0xFFD6E4FF);
         s.setSingleLine(true);
