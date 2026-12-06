@@ -36,7 +36,7 @@ echo "== aapt2 link =="
 $BT/aapt2 link -o base.apk -I "$AJ" \
     --manifest AndroidManifest.xml \
     --min-sdk-version 23 --target-sdk-version 35 \
-    --version-code 5 --version-name 1.4.0 \
+    --version-code 6 --version-name 1.4.1 \
     --java gen res.zip
 
 WORK_ABS="$PWD/work.apk"
@@ -56,6 +56,12 @@ echo "== zipalign =="
 $BT/zipalign -f 4 "$WORK_ABS" aligned.apk
 
 echo "== apksigner =="
+# v4.0.7 同步：签名走 tmpfs，避开虚拟磁盘并发读 EIO
+export JAVA_TOOL_OPTIONS="-Djava.security.egd=file:/dev/urandom -Djava.security.properties=/data/workspace/toolchain/urandom.security"
+TMP_A="/data/independent-cpo-aligned.apk"
+TMP_S="/data/independent-cpo-signed.apk"
+cp aligned.apk "$TMP_A"
+rm -f "$TMP_S"
 # 签名密钥绝不随源码分发：自备 .jks，密码只从环境变量读取
 KS_FILE="${KS_FILE:-$PWD/cpolar.jks}"
 if [ -n "${KS_PASS:-}" ] && [ -f "$KS_FILE" ]; then
@@ -63,12 +69,15 @@ if [ -n "${KS_PASS:-}" ] && [ -f "$KS_FILE" ]; then
         --ks "$KS_FILE" --ks-pass "pass:$KS_PASS" \
         --key-pass "pass:${KEY_PASS:-$KS_PASS}" \
         --v1-signing-enabled true --v2-signing-enabled true \
-        --out "$OUT_DIR/CpolarLauncher-v1.4.0.apk" aligned.apk
+        --out "$TMP_S" "$TMP_A"
+    cp "$TMP_S" "$OUT_DIR/CpolarLauncher-v1.4.1.apk"
+    rm -f "$TMP_A" "$TMP_S"
     echo "== verify =="
-    $BT/apksigner verify --verbose "$OUT_DIR/CpolarLauncher-v1.4.0.apk"
+    $BT/apksigner verify --verbose "$OUT_DIR/CpolarLauncher-v1.4.1.apk"
 else
     echo "== 未配置 KS_PASS / keystore，输出未签名 APK（仅供本地调试） =="
-    cp aligned.apk "$OUT_DIR/CpolarLauncher-v1.4.0-unsigned.apk"
+    cp aligned.apk "$OUT_DIR/CpolarLauncher-v1.4.1-unsigned.apk"
+    rm -f "$TMP_A"
 fi
 ls -lh "$OUT_DIR"
 echo "== 完成 =="
