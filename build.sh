@@ -36,7 +36,7 @@ echo "== aapt2 link =="
 $BT/aapt2 link -o base.apk -I "$AJ" \
     --manifest AndroidManifest.xml \
     --min-sdk-version 23 --target-sdk-version 35 \
-    --version-code 13 --version-name 1.7.1 \
+    --version-code 14 --version-name 1.7.2 \
     --java gen res.zip
 
 WORK_ABS="$PWD/work.apk"
@@ -70,13 +70,13 @@ if [ -n "${KS_PASS:-}" ] && [ -f "$KS_FILE" ]; then
         --key-pass "pass:${KEY_PASS:-$KS_PASS}" \
         --v1-signing-enabled true --v2-signing-enabled true \
         --out "$TMP_S" "$TMP_A"
-    cp "$TMP_S" "$OUT_DIR/CpolarLauncher-v1.7.1.apk"
+    cp "$TMP_S" "$OUT_DIR/CpolarLauncher-v1.7.2.apk"
     rm -f "$TMP_A" "$TMP_S"
     echo "== verify =="
-    $BT/apksigner verify --verbose "$OUT_DIR/CpolarLauncher-v1.7.1.apk"
+    $BT/apksigner verify --verbose "$OUT_DIR/CpolarLauncher-v1.7.2.apk"
 else
     echo "== 未配置 KS_PASS / keystore，输出未签名 APK（仅供本地调试） =="
-    cp aligned.apk "$OUT_DIR/CpolarLauncher-v1.7.1-unsigned.apk"
+    cp aligned.apk "$OUT_DIR/CpolarLauncher-v1.7.2-unsigned.apk"
     rm -f "$TMP_A"
 fi
 ls -lh "$OUT_DIR"
